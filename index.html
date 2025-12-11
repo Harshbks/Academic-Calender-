@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Calendar 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- EXACT THEME FROM YOUR CODE --- */
+        :root {
+            --bg-gradient-1: #89f7fe;
+            --bg-gradient-2: #66a6ff;
+            --bg-gradient-3: #fbc2eb;
+            --bg-gradient-4: #a6c1ee;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --input-bg: rgba(255, 255, 255, 0.1);
+            --input-border: rgba(255, 255, 255, 0.25);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --accent-glow: rgba(102, 166, 255, 0.5);
+            --tag-bg: rgba(255, 255, 255, 0.2);
+            --warning-color: #fbbf24;
+            --error-color: #f87171;
+            --date-highlight: #a5f3fc;
+        }
+
+        [data-theme="light"] {
+            --bg-gradient-1: #e0c3fc;
+            --bg-gradient-2: #8ec5fc;
+            --bg-gradient-3: #e2ebf0;
+            --bg-gradient-4: #cfd9df;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --text-primary: #2d3748;
+            --text-secondary: rgba(45, 55, 72, 0.7);
+            --input-bg: rgba(255, 255, 255, 0.7);
+            --input-border: rgba(255, 255, 255, 1);
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --accent-glow: rgba(142, 197, 252, 0.6);
+            --tag-bg: rgba(0, 0, 0, 0.05);
+            --date-highlight: #0077b5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3), var(--bg-gradient-4));
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Utility Classes --- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px var(--shadow-color);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .theme-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* --- Search Header --- */
+        .search-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .search-icon-input {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .search-input {
+            padding-left: 3.5rem;
+            height: 60px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--accent-glow);
+            background: var(--input-bg);
+        }
+
+        /* --- Calendar Grid & Cards --- */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .month-card {
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .month-header {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .holiday-count {
+            font-size: 0.9rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--tag-bg);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            font-weight: 600;
+        }
+
+        .holiday-list {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .holiday-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--input-bg);
+            border-radius: 14px;
+            border: 1px solid transparent;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .holiday-item:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.15);
+            border-color: var(--glass-border);
+        }
+
+        .date-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+            padding-right: 1rem;
+            border-right: 1px solid var(--glass-border);
+            margin-right: 1rem;
+        }
+
+        .date-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--date-highlight);
+            line-height: 1;
+        }
+
+        .date-day {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .holiday-info {
+            flex-grow: 1;
+        }
+
+        .holiday-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .holiday-type {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            display: inline-block;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .results-grid { grid-template-columns: 1fr; }
+            .search-header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="navbar">
+            <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                <span id="themeIcon">🌙</span>
+            </div>
+        </div>
+
+        <div class="search-header fade-in">
+            <h1 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 0.5rem; text-shadow: 0 4px 30px rgba(0,0,0,0.1);">Academic Calendar</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">Official University Holidays & Events</p>
+        </div>
+        
+        <div class="search-container fade-in">
+            <div class="search-input-wrapper">
+                <span class="search-icon-input">📅</span>
+                <input type="text" id="holidaySearchInput" class="search-input" placeholder="Search for Holi, Diwali, March..." oninput="renderCalendar()">
+            </div>
+        </div>
+
+        <div id="calendarGrid" class="results-grid fade-in">
+            </div>
+    </div>
+
+    <script>
+        /* --- Theme Logic --- */
+        let currentTheme = 'dark';
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeIcon').textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+        }
+
+        /* --- Holiday Data --- */
+        const holidayData = [
+            { date: "2025-01-26", name: "Republic Day", type: "National Holiday" },
+            { date: "2025-02-14", name: "Saraswati Puja", type: "Observance" },
+            { date: "2025-03-14", name: "Holi", type: "Festival" },
+            { date: "2025-03-31", name: "Id-ul-Fitr", type: "Festival" },
+            { date: "2025-03-14", name: "Holi", type: "Festival" },
+            { date: "2025-03-31", name: "Id-ul-Fitr", type: "Festival" },
+            { date: "2025-04-01", name: "Utkal Divas", type: "State Holiday" },
+            { date: "2025-04-14", name: "Maha Vishuba Sankranti", type: "Festival" },
+            { date: "2025-06-27", name: "Ratha Yatra", type: "Festival" },
+            { date: "2025-08-15", name: "Independence Day", type: "National Holiday" },
+            { date: "2025-08-16", name: "Janmashtami", type: "Festival" },
+            { date: "2025-09-05", name: "Ganesh Chaturthi", type: "Festival" },
+            { date: "2025-10-02", name: "Gandhi Jayanti", type: "National Holiday" },
+            { date: "2025-10-20", name: "Diwali / Deepavali", type: "Festival" },
+            { date: "2025-11-27", name: "Guru Nanak Jayanti", type: "Observance" },
+            { date: "2025-12-25", name: "Christmas Day", type: "Festival" }
+        ];
+
+        // Helper to get Month Name and Day Name
+        const getMonthName = (dateStr) => new Date(dateStr).toLocaleString('en-US', { month: 'long' });
+        const getDayName = (dateStr) => new Date(dateStr).toLocaleString('en-US', { weekday: 'short' });
+        const getDayNum = (dateStr) => new Date(dateStr).getDate();
+
+        /* --- Render Logic --- */
+        function renderCalendar() {
+            const query = document.getElementById('holidaySearchInput').value.toLowerCase().trim();
+            const container = document.getElementById('calendarGrid');
+            
+            // 1. Filter Data
+            const filtered = holidayData.filter(h => 
+                h.name.toLowerCase().includes(query) || 
+                getMonthName(h.date).toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="glass" style="padding: 3rem; grid-column: 1/-1; text-align: center; color: var(--error-color); display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                        <div style="font-size: 3rem;">⛱️</div>
+                        <p>No holidays found matching "${query}"</p>
+                    </div>`;
+                return;
+            }
+
+            // 2. Group by Month
+            const groupedByMonth = filtered.reduce((acc, holiday) => {
+                const month = getMonthName(holiday.date);
+                if (!acc[month]) acc[month] = [];
+                acc[month].push(holiday);
+                return acc;
+            }, {});
+
+            // 3. Generate HTML
+            // Sort months chronologically based on the first event in that month group
+            const monthKeys = Object.keys(groupedByMonth).sort((a, b) => {
+                return new Date(groupedByMonth[a][0].date) - new Date(groupedByMonth[b][0].date);
+            });
+
+            container.innerHTML = monthKeys.map(month => {
+                const holidays = groupedByMonth[month];
+                
+                return `
+                <div class="month-card glass fade-in">
+                    <div class="month-header">
+                        <span class="month-name">${month}</span>
+                        <span class="holiday-count">${holidays.length} Event${holidays.length > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="holiday-list">
+                        ${holidays.map(h => `
+                            <div class="holiday-item">
+                                <div class="date-box">
+                                    <span class="date-num">${getDayNum(h.date)}</span>
+                                    <span class="date-day">${getDayName(h.date)}</span>
+                                </div>
+                                <div class="holiday-info">
+                                    <div class="holiday-name">${h.name}</div>
+                                    <div class="holiday-type">${h.type}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Initial Render
+        renderCalendar();
+
+    </script>
+</body>
+</html>
